@@ -1,0 +1,6 @@
+code,positives,negatives,a,b,threshold,precision,recall,precision_cv,recall_cv
+rubythroat,30,168,6.733,1.691,0.1,1.0,0.933,1.0,0.933
+willow_tit,30,168,0.311,1.495,0.779,1.0,0.9,0.964,0.9
+bullfinch,30,168,1.413,0.93,0.699,1.0,0.767,1.0,0.767
+cuckoo,30,168,1.219,1.639,0.645,1.0,1.0,1.0,0.933
+brambling,30,168,2.36,1.155,0.465,0.962,0.833,0.96,0.8

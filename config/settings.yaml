@@ -1,0 +1,108 @@
+db_path: data/ecomon.duckdb
+sample_dir: data/sample
+
+demo:
+  start: 2023-01-01
+  end: 2023-06-30
+  db_path: data/demo.duckdb
+
+# осень 2020 у халактырского пляжа: когда сработало бы правило против официальных дат
+replay:
+  site: khalaktyrsky
+  start: 2020-08-01
+  end: 2020-10-31
+  events:
+    2020-09-29: власти объявили отбор проб
+    2020-10-06: водолазы нашли гибель бентоса
+  maps:
+    2019-09-22: обычная осень 2019
+    2020-09-10: до события
+    2020-09-21: первый ясный день с аномалией
+    2020-10-01: неделя спустя
+
+sites:
+  - id: petropavlovsk
+    name: Петропавловск-Камчатский
+    lat: 53.02
+    lon: 158.65
+  - id: klyuchi
+    name: Ключи
+    lat: 56.32
+    lon: 160.85
+  - id: geyser_valley
+    name: Долина гейзеров
+    lat: 54.43
+    lon: 160.14
+  - id: khalaktyrsky
+    name: Халактырский пляж
+    lat: 53.05
+    lon: 158.85
+
+sources:
+  - id: weather
+    connector: open_meteo_weather
+    sites: [petropavlovsk, klyuchi, geyser_valley]
+    variables: [temperature_2m, precipitation, wind_speed_10m]
+  - id: air
+    connector: open_meteo_air
+    sites: [petropavlovsk, klyuchi]
+    variables: [pm2_5, pm10, sulphur_dioxide]
+  - id: birds
+    connector: birdnet_recorder
+    sites: [geyser_valley]
+    variables: [recorder_clips, rubythroat, willow_tit, bullfinch, cuckoo, brambling]
+    # регистратор ставят в долину весной, до этого его тишина не поломка
+    deployed: 2023-04-15
+  - id: water
+    connector: modis_chlorophyll
+    sites: [khalaktyrsky]
+    variables: [chlorophyll]
+    # прибрежная полоса для спутника: юг, север, запад, восток
+    box: [52.5, 53.2, 158.6, 159.1]
+  - id: thermal
+    connector: landsat_thermal
+    sites: [geyser_valley]
+    variables: [changed_area]
+    # каньон гейзерной с термальными полями: юг, север, запад, восток
+    box: [54.40, 54.47, 160.07, 160.20]
+    # предрасчет, подобран scripts/evaluate_thermal_rule.py. снимок берем, если окно
+    # ясное хотя бы наполовину. норма пикселя: те же дни плюс минус 45 в прошлые годы
+    min_share: 0.5
+    season_window: 45
+    min_years: 4
+    # градусы, порядок погрешности продукта st, меньше mad не бывает
+    mad_floor: 1.0
+    # долина: пиксели, которые в зимы до 2007 года теплее окрестности на 2 градуса
+    valley_excess: 2
+    valley_until: 2007-01-01
+    # пиксель изменился, если z по модулю выше порога в двух ясных снимках за 90 дней
+    pixel_z: 4
+    max_days: 90
+    # если за порогом разом больше 5 процентов долины, это снег на плато или дымка
+    max_noisy_share: 0.05
+    # известные события в долине. правило их не видит: оползень уже пикселя landsat
+    events:
+      2007-06-03: оползень 2007
+      2014-01-04: оползень 2014
+    # карты z на странице, подпись к ближайшему ясному снимку
+    maps:
+      2007-07-23: после оползня
+      2014-03-29: после оползня
+      2024-06-04: снег на плато
+      2026-11-16: последний ясный
+
+names:
+  pm2_5: PM2.5
+  pm10: PM10
+  sulphur_dioxide: SO2
+  temperature_2m: температура воздуха
+  precipitation: осадки
+  wind_speed_10m: ветер
+  recorder_clips: клипов за день
+  rubythroat: соловей-красношейка
+  willow_tit: пухляк
+  bullfinch: снегирь
+  cuckoo: обыкновенная кукушка
+  brambling: вьюрок
+  chlorophyll: хлорофилл
+  changed_area: площадь с измененным теплом

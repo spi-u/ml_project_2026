@@ -1,0 +1,143 @@
+rules:
+  - id: pm25_daily_who
+    kind: threshold
+    source: air
+    # превышения идут сериями, напоминать о той же точке раз в неделю достаточно
+    repeat_interval: 7D
+    variable: pm2_5
+    resample: 1D
+    agg: mean
+    op: ">"
+    value: 15
+    severity: warning
+    title: PM2.5 выше суточной нормы ВОЗ
+
+  - id: pm25_daily_unhealthy
+    kind: threshold
+    source: air
+    variable: pm2_5
+    resample: 1D
+    agg: mean
+    op: ">"
+    value: 55
+    severity: critical
+    title: PM2.5 на уровне "вредно для всех"
+
+  - id: pm10_daily_who
+    kind: threshold
+    source: air
+    repeat_interval: 7D
+    variable: pm10
+    resample: 1D
+    agg: mean
+    op: ">"
+    value: 45
+    severity: warning
+    title: PM10 выше суточной нормы ВОЗ
+
+  - id: so2_hourly_eu
+    kind: threshold
+    source: air
+    variable: sulphur_dioxide
+    op: ">"
+    value: 350
+    min_duration: 1h
+    severity: critical
+    title: SO2 выше часового лимита ЕС
+
+  - id: pm25_spike
+    kind: robust_zscore
+    source: air
+    variable: pm2_5
+    resample: 1D
+    agg: mean
+    window: 30D
+    z: 6
+    min_value: 10
+    direction: up
+    severity: info
+    title: Резкий рост PM2.5 относительно прошлого месяца
+
+  - id: temperature_jump
+    kind: robust_zscore
+    source: weather
+    variable: temperature_2m
+    resample: 1D
+    agg: mean
+    window: 30D
+    z: 4
+    direction: both
+    severity: info
+    title: Необычная среднесуточная температура
+
+  - id: air_stale
+    kind: source_stale
+    source: air
+    max_age: 6h
+    severity: warning
+    title: Нет свежих данных о воздухе
+
+  - id: weather_stale
+    kind: source_stale
+    source: weather
+    max_age: 12h
+    severity: warning
+    title: Нет свежих данных о погоде
+
+  - id: species_absence
+    kind: absence
+    source: birds
+    variables: [rubythroat, willow_tit, bullfinch, cuckoo, brambling]
+    # подобрано scripts/simulate_absence.py: при 0.01 около 1.4 ложных оповещения
+    # за 60 дней на 5 видов, при 0.0001 около 0.05, пропажа ловится за неделю
+    alpha: 0.0001
+    baseline: 21D
+    min_baseline_days: 7
+    weather_source: weather
+    max_precipitation: 5
+    max_wind: 20
+    severity: warning
+    title: Вид перестал регистрироваться
+
+  - id: recorder_stale
+    kind: source_stale
+    source: birds
+    max_age: 2D
+    severity: warning
+    title: Нет данных со звукового регистратора
+
+  - id: water_color
+    kind: seasonal_zscore
+    source: water
+    variable: chlorophyll
+    # норма по тем же неделям прошлых лет: осеннее цветение бывает каждый год.
+    # хлорофилл распределен логнормально, поэтому сравниваем логарифмы
+    log: true
+    season_window: 7
+    min_years: 5
+    min_confidence: 0.2
+    max_gap: 7D
+    # подобрано scripts/evaluate_water_rule.py на 2008-2022: при z 4 и не меньше 5 мг/м3
+    # около 0.9 эпизода в год в другие годы, осенью 2020 первое оповещение 21 сентября
+    z: 4
+    min_value: 5
+    direction: up
+    # снимки идут через дни облаков, эпизод гаснет только после двух недель без аномалии
+    resolve_after: 14D
+    repeat_interval: 14D
+    severity: warning
+    title: Аномалия цвета воды по спутнику
+    action: взять пробы воды
+
+  - id: thermal_change
+    kind: threshold
+    source: thermal
+    variable: changed_area
+    op: ">"
+    value: 3
+    # ясный снимок landsat бывает раз в несколько недель
+    resolve_after: 60D
+    repeat_interval: 30D
+    severity: warning
+    title: Изменилось тепло в Долине гейзеров по снимкам Landsat
+    action: осмотреть тропы и настилы

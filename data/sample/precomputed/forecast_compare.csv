@@ -1,0 +1,3 @@
+method,coverage_80,fa_month_at_4,threshold_matched,recall_3sigma,recall_5sigma,recall_8sigma
+"robust z, как в правилах",0.714,1.27,7.44,0.3,0.467,0.777
+chronos-bolt-small,0.814,0.52,4.03,0.517,0.867,0.957

@@ -1,0 +1,121 @@
+week,label,confidence
+15,Chloris sinica_Oriental Greenfinch,0.044
+16,Chloris sinica_Oriental Greenfinch,0.079
+16,Fringilla montifringilla_Brambling,0.033
+17,Chloris sinica_Oriental Greenfinch,0.149
+17,Fringilla montifringilla_Brambling,0.069
+17,Poecile montanus_Willow Tit,0.045
+17,Pyrrhula pyrrhula_Eurasian Bullfinch,0.031
+17,Tarsiger cyanurus_Red-flanked Bluetail,0.032
+18,Anthus hodgsoni_Olive-backed Pipit,0.065
+18,Calliope calliope_Siberian Rubythroat,0.107
+18,Chloris sinica_Oriental Greenfinch,0.241
+18,Cuculus optatus_Oriental Cuckoo,0.079
+18,Fringilla montifringilla_Brambling,0.135
+18,Poecile montanus_Willow Tit,0.083
+18,Pyrrhula pyrrhula_Eurasian Bullfinch,0.065
+18,Sitta europaea_Eurasian Nuthatch,0.034
+18,Tarsiger cyanurus_Red-flanked Bluetail,0.059
+19,Anthus hodgsoni_Olive-backed Pipit,0.146
+19,Calliope calliope_Siberian Rubythroat,0.257
+19,Carpodacus erythrinus_Common Rosefinch,0.031
+19,Chloris sinica_Oriental Greenfinch,0.36
+19,Cuculus canorus_Common Cuckoo,0.073
+19,Cuculus optatus_Oriental Cuckoo,0.193
+19,Fringilla montifringilla_Brambling,0.232
+19,Phylloscopus borealis_Arctic Warbler,0.032
+19,Poecile montanus_Willow Tit,0.151
+19,Pyrrhula pyrrhula_Eurasian Bullfinch,0.129
+19,Sitta europaea_Eurasian Nuthatch,0.074
+19,Tarsiger cyanurus_Red-flanked Bluetail,0.095
+20,Anthus hodgsoni_Olive-backed Pipit,0.272
+20,Calliope calliope_Siberian Rubythroat,0.468
+20,Carpodacus erythrinus_Common Rosefinch,0.103
+20,Chloris sinica_Oriental Greenfinch,0.486
+20,Cuculus canorus_Common Cuckoo,0.207
+20,Cuculus optatus_Oriental Cuckoo,0.376
+20,Fringilla montifringilla_Brambling,0.352
+20,Phylloscopus borealis_Arctic Warbler,0.095
+20,Phylloscopus fuscatus_Dusky Warbler,0.065
+20,Poecile montanus_Willow Tit,0.262
+20,Pyrrhula pyrrhula_Eurasian Bullfinch,0.226
+20,Sitta europaea_Eurasian Nuthatch,0.15
+20,Tarsiger cyanurus_Red-flanked Bluetail,0.149
+21,Anthus hodgsoni_Olive-backed Pipit,0.348
+21,Calliope calliope_Siberian Rubythroat,0.573
+21,Carpodacus erythrinus_Common Rosefinch,0.174
+21,Chloris sinica_Oriental Greenfinch,0.544
+21,Cuculus canorus_Common Cuckoo,0.305
+21,Cuculus optatus_Oriental Cuckoo,0.46
+21,Fringilla montifringilla_Brambling,0.422
+21,Phylloscopus borealis_Arctic Warbler,0.154
+21,Phylloscopus fuscatus_Dusky Warbler,0.1
+21,Poecile montanus_Willow Tit,0.341
+21,Pyrrhula pyrrhula_Eurasian Bullfinch,0.294
+21,Sitta europaea_Eurasian Nuthatch,0.212
+21,Tarsiger cyanurus_Red-flanked Bluetail,0.194
+22,Anthus hodgsoni_Olive-backed Pipit,0.38
+22,Calliope calliope_Siberian Rubythroat,0.605
+22,Carpodacus erythrinus_Common Rosefinch,0.206
+22,Chloris sinica_Oriental Greenfinch,0.564
+22,Cuculus canorus_Common Cuckoo,0.334
+22,Cuculus optatus_Oriental Cuckoo,0.474
+22,Fringilla montifringilla_Brambling,0.457
+22,Phylloscopus borealis_Arctic Warbler,0.182
+22,Phylloscopus fuscatus_Dusky Warbler,0.12
+22,Poecile montanus_Willow Tit,0.377
+22,Pyrrhula pyrrhula_Eurasian Bullfinch,0.327
+22,Sitta europaea_Eurasian Nuthatch,0.244
+22,Tarsiger cyanurus_Red-flanked Bluetail,0.222
+23,Anthus hodgsoni_Olive-backed Pipit,0.415
+23,Calliope calliope_Siberian Rubythroat,0.634
+23,Carpodacus erythrinus_Common Rosefinch,0.245
+23,Chloris sinica_Oriental Greenfinch,0.585
+23,Cuculus canorus_Common Cuckoo,0.36
+23,Cuculus optatus_Oriental Cuckoo,0.496
+23,Fringilla montifringilla_Brambling,0.498
+23,Phylloscopus borealis_Arctic Warbler,0.215
+23,Phylloscopus fuscatus_Dusky Warbler,0.145
+23,Poecile montanus_Willow Tit,0.419
+23,Pyrrhula pyrrhula_Eurasian Bullfinch,0.356
+23,Sitta europaea_Eurasian Nuthatch,0.277
+23,Tarsiger cyanurus_Red-flanked Bluetail,0.254
+24,Anthus hodgsoni_Olive-backed Pipit,0.433
+24,Calliope calliope_Siberian Rubythroat,0.645
+24,Carpodacus erythrinus_Common Rosefinch,0.272
+24,Chloris sinica_Oriental Greenfinch,0.587
+24,Cuculus canorus_Common Cuckoo,0.357
+24,Cuculus optatus_Oriental Cuckoo,0.484
+24,Fringilla montifringilla_Brambling,0.523
+24,Phylloscopus borealis_Arctic Warbler,0.237
+24,Phylloscopus fuscatus_Dusky Warbler,0.167
+24,Poecile montanus_Willow Tit,0.453
+24,Pyrrhula pyrrhula_Eurasian Bullfinch,0.366
+24,Sitta europaea_Eurasian Nuthatch,0.304
+24,Tarsiger cyanurus_Red-flanked Bluetail,0.272
+25,Anthus hodgsoni_Olive-backed Pipit,0.427
+25,Calliope calliope_Siberian Rubythroat,0.627
+25,Carpodacus erythrinus_Common Rosefinch,0.267
+25,Chloris sinica_Oriental Greenfinch,0.572
+25,Cuculus canorus_Common Cuckoo,0.32
+25,Cuculus optatus_Oriental Cuckoo,0.434
+25,Fringilla montifringilla_Brambling,0.523
+25,Phylloscopus borealis_Arctic Warbler,0.243
+25,Phylloscopus fuscatus_Dusky Warbler,0.171
+25,Poecile montanus_Willow Tit,0.465
+25,Pyrrhula pyrrhula_Eurasian Bullfinch,0.355
+25,Sitta europaea_Eurasian Nuthatch,0.317
+25,Tarsiger cyanurus_Red-flanked Bluetail,0.268
+26,Anthus hodgsoni_Olive-backed Pipit,0.423
+26,Calliope calliope_Siberian Rubythroat,0.6
+26,Carpodacus erythrinus_Common Rosefinch,0.252
+26,Chloris sinica_Oriental Greenfinch,0.561
+26,Cuculus canorus_Common Cuckoo,0.289
+26,Cuculus optatus_Oriental Cuckoo,0.396
+26,Fringilla montifringilla_Brambling,0.523
+26,Phylloscopus borealis_Arctic Warbler,0.25
+26,Phylloscopus fuscatus_Dusky Warbler,0.169
+26,Poecile montanus_Willow Tit,0.471
+26,Pyrrhula pyrrhula_Eurasian Bullfinch,0.342
+26,Sitta europaea_Eurasian Nuthatch,0.327
+26,Tarsiger cyanurus_Red-flanked Bluetail,0.263

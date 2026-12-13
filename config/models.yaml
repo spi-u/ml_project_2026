@@ -1,0 +1,65 @@
+birdnet:
+  version: "3.0"
+  backend: onnx
+  site: geyser_valley
+  target_precision: 0.9
+  clips_per_species: 30
+  clips_per_other: 6
+  max_clip_s: 180
+  species:
+    - code: rubythroat
+      label: Calliope calliope_Siberian Rubythroat
+      threshold: 0.1
+    - code: willow_tit
+      label: Poecile montanus_Willow Tit
+      threshold: 0.779
+    - code: bullfinch
+      label: Pyrrhula pyrrhula_Eurasian Bullfinch
+      threshold: 0.699
+    - code: cuckoo
+      label: Cuculus canorus_Common Cuckoo
+      threshold: 0.645
+    - code: brambling
+      label: Fringilla montifringilla_Brambling
+      threshold: 0.465
+  others:
+    - Cuculus optatus_Oriental Cuckoo
+    - Carpodacus erythrinus_Common Rosefinch
+    - Tarsiger cyanurus_Red-flanked Bluetail
+    - Chloris sinica_Oriental Greenfinch
+    - Phylloscopus fuscatus_Dusky Warbler
+    - Anthus hodgsoni_Olive-backed Pipit
+    - Phylloscopus borealis_Arctic Warbler
+    - Sitta europaea_Eurasian Nuthatch
+
+speciesnet:
+  model: kaggle:google/speciesnet/pyTorch/v4.0.3a/1
+  lila_empty: 200
+  lila_animals: 200
+  lila_per_class: 20
+  kamchatka_photos: 30
+  detector_threshold: 0.2
+  accept_score: 0.8
+  seconds_per_frame: 10
+  season_frames: 100000
+
+recorder:
+  site: geyser_valley
+  start: 2023-04-15
+  end: 2023-06-30
+  seed: 7
+  clips_per_day: 3
+  background_clips: 2
+  rain_mm: 5
+  rain_factor: 0.3
+  geo_min_conf: 0.1
+  activity:
+    rubythroat: 0.7
+    willow_tit: 0.6
+    bullfinch: 0.5
+    cuckoo: 0.8
+    brambling: 0.5
+  gone:
+    code: willow_tit
+    from: 2023-06-05
+  offline: [2023-05-20, 2023-05-23]
